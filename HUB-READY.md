@@ -13,7 +13,7 @@ PR), **BOARD** (only the Board can do it).
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| `runelite-plugin.properties` | done | `displayName=Quest Route`, `author=VinnyVanGogh`, description, tags `quest,combat,pure,ironman,planner,build`, `version=1.0.0`, `plugins=com.vinnyvangogh.questpath.QuestpathPlugin`, `build=standard`. Class exists, `@PluginDescriptor(name = "Quest Route")` |
+| `runelite-plugin.properties` | done | `displayName=Quest Route`, `author=VinnyVanGogh`, description, tags `quest,combat,pure,ironman,planner,build`, `version=1.0.0`, `plugins=com.vinnyvangogh.questroute.QuestRoutePlugin`, `build=standard`. Class exists, `@PluginDescriptor(name = "Quest Route")` |
 | Config group fits settings panel | done | group `questroute`, specific and not generic; old `questpath` group copied once by `ConfigGroupMigration`. Group and every `keyName` freeze on first publish |
 | Licence | done | `LICENSE` is BSD 2-Clause, root of repo |
 | OSRS Wiki data attribution (CC BY-NC-SA) | **fixed** | README had none. Added "Data attribution" section under Licence naming the wiki, CC BY-NC-SA 3.0, and that the data keeps that licence. Note: NC-SA on bundled data is the Board's call to accept; the Hub itself does not police it |

@@ -4,7 +4,7 @@ Quest Route speaks shop reminders ("Looking for 30 air runes and an air
 talisman at Aubury's Rune Shop") and floor items ("Bucket nearby") by joining
 short pre-rendered clips. Nothing is synthesised at runtime and nothing goes
 over the network: the plugin only plays the WAVs bundled under
-`src/main/resources/com/vinnyvangogh/questpath/voice/`.
+`src/main/resources/com/vinnyvangogh/questroute/voice/`.
 
 Two steps, both offline, both developer-only (neither script ships in the jar):
 

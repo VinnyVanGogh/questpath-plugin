@@ -66,7 +66,7 @@ reasoning is most of the value.
 working plugin that already does all of it. Port from here first and consult
 the Go only where the Java is unclear:
 
-| What                         | Path (under `src/main/java/com/vinnyvangogh/questpath/`)                  |
+| What                         | Path (under `src/main/java/com/vinnyvangogh/questroute/`)                  |
 | ---------------------------- | ------------------------------------------------------------------------- |
 | Build rule                   | `BuildRule.java`                                                          |
 | Local rule storage and merge | `LocalBuildRules.java`, `BuildRuleCodec.java`                             |
@@ -83,14 +83,14 @@ the Go only where the Java is unclear:
 
 **Bundled data** — copy these, do not regenerate:
 
-- `src/main/resources/com/vinnyvangogh/questpath/quests.json` (218 quests)
-- `src/main/resources/com/vinnyvangogh/questpath/lamps.json` (the lamp catalogue)
+- `src/main/resources/com/vinnyvangogh/questroute/quests.json` (218 quests)
+- `src/main/resources/com/vinnyvangogh/questroute/lamps.json` (the lamp catalogue)
 
 **Test vectors** — copy these too:
 
-- `src/test/resources/com/vinnyvangogh/questpath/planner-vectors.json` — **218
+- `src/test/resources/com/vinnyvangogh/questroute/planner-vectors.json` — **218
   quest verdicts**
-- `src/test/resources/com/vinnyvangogh/questpath/lamp-vectors.json` — the lamp
+- `src/test/resources/com/vinnyvangogh/questroute/lamp-vectors.json` — the lamp
   advisor cases
 - The tests that run them: `PlannerVectorsTest.java`, `LampVectorsTest.java`
 

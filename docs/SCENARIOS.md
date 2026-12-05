@@ -55,4 +55,4 @@ The private bus carries only what Quest Route's own `@Subscribe` methods see.
 Objects it registers on the client's bus itself (overlays, helpers) are not on
 it. Quest Route has no plugin-specific kinds yet; add one with
 `EventKinds.add` and pass the kinds to `ScenariosPlugin.use` in
-`QuestpathPluginTest`.
+`QuestRoutePluginTest`.

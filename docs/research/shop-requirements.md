@@ -2,7 +2,7 @@
 
 **Task:** `RUNELITE-220` (`task-a25c2741`)  
 **Downstream Fix Tasks:** `RUNELITE-212` (guild/shop entry gates), `RUNELITE-187` (boss/Slayer-only item sources), `RUNELITE-188` (item routing & world-hop warning)  
-**Dataset Audited:** `src/main/resources/com/vinnyvangogh/questpath/quests.json` (Schema v12: **314** coordinate-backed shops in `.shops` / `shop_names`, **14** additional unlocated `Shop:` entries in `.sources`, **218** quests, **125** drop locations, **300** skill boosts)  
+**Dataset Audited:** `src/main/resources/com/vinnyvangogh/questroute/quests.json` (Schema v12: **314** coordinate-backed shops in `.shops` / `shop_names`, **14** additional unlocated `Shop:` entries in `.sources`, **218** quests, **125** drop locations, **300** skill boosts)  
 **Companion Machine-Readable File:** [`docs/research/shop-requirements.json`](./shop-requirements.json)
 
 ---
@@ -14,8 +14,8 @@ In `quests.json`, **13 shops** carry `"reachability": {"unknown": true}` emitted
 > *"Unknown is true when a shop or location gate could not be resolved to quest IDs (or skill levels). A plugin must never read a shop with Unknown=true as tradeable."*
 
 However, in `questpath-plugin`:
-1. **`QuestGraph.Reachability`** (`src/main/java/com/vinnyvangogh/questpath/QuestGraph.java:540-578`) only deserializes `required_skills`, `required_quest_ids`, and `required_quest_ids_started_only`. **It is missing `@SerializedName("unknown") private boolean unknown;`.**
-2. **`ShopReachability.of()`** (`src/main/java/com/vinnyvangogh/questpath/ShopReachability.java:96-165`) inspects `requiredSkills()` and `requiredQuestIds()`, sees two empty lists for any `{"unknown": true}` shop, and returns **`Verdict.OPEN`**.
+1. **`QuestGraph.Reachability`** (`src/main/java/com/vinnyvangogh/questroute/QuestGraph.java:540-578`) only deserializes `required_skills`, `required_quest_ids`, and `required_quest_ids_started_only`. **It is missing `@SerializedName("unknown") private boolean unknown;`.**
+2. **`ShopReachability.of()`** (`src/main/java/com/vinnyvangogh/questroute/ShopReachability.java:96-165`) inspects `requiredSkills()` and `requiredQuestIds()`, sees two empty lists for any `{"unknown": true}` shop, and returns **`Verdict.OPEN`**.
 3. As a result, all **13 `"unknown": true` shops**—including **`Warrior Guild Armoury`** (where `Bronze med helm` is stocked at 5 vs. 3 at `Horvik's Armour Shop.`), **`Warrior Guild Food Shop`**, **`Myths' Guild Herbalist`**, **`Baba Yaga's Magic Shop.`**, and the 4 **`Darkmeyer`** shops—are treated as completely unrestricted and outrank open shops whenever their stock is higher (`ShopRouteStops.compareCandidates()` sorts by `stockFor` descending first).
 
 ### 1.2 Summary of All Shop & Source Gaps in `quests.json` v12

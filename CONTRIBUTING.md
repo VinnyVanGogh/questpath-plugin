@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - **JDK 11 or later.** The Gradle build compiles against `--release 11` as required by the RuneLite Plugin Hub.
-- A local checkout of the repository. No running `questpath` server is required to build, test, or run the plugin; the quest graph and lamp catalogue are bundled under `src/main/resources/com/vinnyvangogh/questpath/`.
+- A local checkout of the repository. No running `questpath` server is required to build, test, or run the plugin; the quest graph and lamp catalogue are bundled under `src/main/resources/com/vinnyvangogh/questroute/`.
 
 ## Build and test
 
@@ -21,18 +21,18 @@ To log in to the development client with a Jagex Account, follow the RuneLite wi
 
 ### Golden test vectors (`PlannerVectorsTest`, `LampVectorsTest`, `CombatMathTest`)
 
-The quest classifier (`QuestClassifier`), lamp advisor (`LampAdvisor`), and combat formulas (`CombatMath`, `XpTable`) are Java ports of the Go implementations in the companion `questpath` repository. Because both sides render answers without cross-checking at runtime, parity is enforced by generated golden vectors in `src/test/resources/com/vinnyvangogh/questpath/`:
+The quest classifier (`QuestClassifier`), lamp advisor (`LampAdvisor`), and combat formulas (`CombatMath`, `XpTable`) are Java ports of the Go implementations in the companion `questpath` repository. Because both sides render answers without cross-checking at runtime, parity is enforced by generated golden vectors in `src/test/resources/com/vinnyvangogh/questroute/`:
 
 - `planner-vectors.json` — all 218 quest verdicts and blockers.
 - `lamp-vectors.json` — lamp advisor rankings and block/risk reasons across rule sets.
 
 When a vector test fails, treat it as a bug in the Java port. Never hand-edit or re-export the vector files to make a failing test pass.
 
-### Config keys and proxy accessibility (`QuestpathConfigProxyTest`)
+### Config keys and proxy accessibility (`QuestRouteConfigProxyTest`)
 
 RuneLite implements `@ConfigGroup` interfaces at runtime using a JDK dynamic proxy in the `jdk.proxy2` module.
 
-- **Public return types:** Every enum or class returned by a `@ConfigItem` method in `QuestpathConfig` must be `public`. A package-private return type compiles cleanly but throws `IllegalAccessError` on startup. `QuestpathConfigProxyTest` enforces this structurally.
+- **Public return types:** Every enum or class returned by a `@ConfigItem` method in `QuestRouteConfig` must be `public`. A package-private return type compiles cleanly but throws `IllegalAccessError` on startup. `QuestRouteConfigProxyTest` enforces this structurally.
 - **Sidebar parity:** Every user-facing `@ConfigItem` must also be wired into `OverlaySettingsPanel` unless explicitly exempted in `OverlaySettingsPanelConfigParityTest` (such as the hidden developer toggle `fetchQuestGraph`).
 - **Frozen keys:** Do not rename the config group (`"questroute"`, migrated once from pre-rename `"questpath"` by `ConfigGroupMigration` in `provideConfig`) or existing `keyName` values without a migration, as doing so silently resets saved user settings and per-account build rules.
 

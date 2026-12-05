@@ -5,7 +5,7 @@ Merged bug fixes in reverse chronological order (newest first). Each entry recor
 ---
 
 ## Startup quest-graph fetch posted a chat error on every login when enabled without a local server
-- **What broke:** When `fetchQuestGraph` was turned on without a running `questpath` server at `localhost:8080`, `QuestpathPlugin.fetchLiveQuestGraph()` posted `"Quest Route: could not fetch the quest graph from questpath (...); staying on 218 quests bundled with this build."` to game chat on every login.
+- **What broke:** When `fetchQuestGraph` was turned on without a running `questpath` server at `localhost:8080`, `QuestRoutePlugin.fetchLiveQuestGraph()` posted `"Quest Route: could not fetch the quest graph from questpath (...); staying on 218 quests bundled with this build."` to game chat on every login.
 - **How it was found:** Reported from in-game play when logging in without a local server running.
 - **Fix:** Marked `fetchQuestGraph` as a hidden developer config item (`hidden = true`), removed its toggle from `OverlaySettingsPanel`, and logged quest-graph fetch outcomes at `debug` level only without posting a chat line (#21).
 
@@ -45,7 +45,7 @@ Merged bug fixes in reverse chronological order (newest first). Each entry recor
 - **Fix:** Added `GrandExchangeShoppingList.Availability.GENERIC` for requirements with `itemId <= 0` and rendered it as `"check wiki"` on `GrandExchangeOverlay`, reserving `UNKNOWN` (`"can't look up"`) for real item IDs that the client gave no answer for (#5).
 
 ## Grand Exchange collection chat line said "you now have all 1 X" for single items
-- **What broke:** `QuestpathPlugin.announce()` hardcoded `"Quest Path: you now have all "` + `done.required() + " " + done.itemName()`, producing `"you now have all 1 <item>"` when a quest needed only one of an item.
+- **What broke:** `QuestRoutePlugin.announce()` hardcoded `"Quest Path: you now have all "` + `done.required() + " " + done.itemName()`, producing `"you now have all 1 <item>"` when a quest needed only one of an item.
 - **How it was found:** Observed in an in-game screenshot (`docs/screenshots/ge-collected.jpg`) and filed as issue #2.
 - **Fix:** Added `leadIn()` and `subject()` to `ItemCompletionWatcher.Completion` so a single needed item reads `"you now have the <item>"` while quantities above one keep `"you now have all <N> <item>"` (#3).
 
@@ -57,7 +57,7 @@ Merged bug fixes in reverse chronological order (newest first). Each entry recor
 ## Package-private `LampSuggestions` enum prevented plugin startup
 - **What broke:** The plugin failed to start with `java.lang.IllegalAccessError: failed to access class com.vinnyvangogh.questpath.LampSuggestions from class jdk.proxy2.$Proxy179`, taking down the sidebar and all overlays. RuneLite implements `@ConfigGroup` interfaces via a JDK dynamic proxy in the `jdk.proxy2` module, which cannot access a package-private return type.
 - **How it was found:** Observed in the client log on plugin startup.
-- **Fix:** Made `LampSuggestions` `public` and added `QuestpathConfigProxyTest` to assert that every `@ConfigItem` return type in `QuestpathConfig` is `public` (`e1fcbd5`).
+- **Fix:** Made `LampSuggestions` `public` and added `QuestRouteConfigProxyTest` to assert that every `@ConfigItem` return type in `QuestRouteConfig` is `public` (`e1fcbd5`).
 
 ## Elite Void 5% bonus subtracted twice from gear magic damage
 - **What broke:** `MaxHit.magic` subtracted 5% from `GearBonuses.magicDamagePercent()` when Elite Void mage was worn, under-reporting magic max hits for Elite Void loadouts that also wore magic-damage gear (e.g., returning 26 instead of 27 for Fire Surge with +10% item magic damage). `LockedGear.resolve` sums `magicDamagePercent` purely from per-item `ItemEquipmentStats.getMdmg()`, which never included the Elite Void set bonus in the first place.
@@ -85,7 +85,7 @@ Merged bug fixes in reverse chronological order (newest first). Each entry recor
 - **Fix:** Passed the drop locator into `ShopRouteAdvance`, removed the 5-minute expiry from trip liveness, and required the opened shop to match the current target stop before ending a trip (`54f8b35`).
 
 ## Grand Exchange collected-to-bank tally cleared on non-bank container updates
-- **What broke:** Collecting a Grand Exchange offer to the bank still caused the item to fall back into `Left` for any player who had opened their bank earlier in the session. `QuestpathPlugin` called `forgetCollected()` whenever `owned.bankSeen()` was true, which stays true for the entire session and fired on every inventory (`93`) or GE collection box (`521`) event.
+- **What broke:** Collecting a Grand Exchange offer to the bank still caused the item to fall back into `Left` for any player who had opened their bank earlier in the session. `QuestRoutePlugin` called `forgetCollected()` whenever `owned.bankSeen()` was true, which stays true for the entire session and fired on every inventory (`93`) or GE collection box (`521`) event.
 - **How it was found:** Caught via a live in-game container trace after `eb81176` failed when a bank had been opened earlier in the session.
 - **Fix:** Keyed `forgetCollected()` specifically on `InventoryID.BANK` (`95`) container updates rather than `owned.bankSeen()` (`ffef5fc`).
 
@@ -133,7 +133,7 @@ Merged bug fixes in reverse chronological order (newest first). Each entry recor
 - **Fix:** Moved `checkShopApproach` to `onGameTick` and cleared active shop-approach overhead notes when a shop interface opens (`9d73a78`, `21475e1`, `66ada79`).
 
 ## Items tab went blank due to calling `client.getLocalPlayer()` on the Swing EDT
-- **What broke:** `QuestpathPanel.shopRouteButton` called `QuestpathPlugin.playerLocation()` during Swing rendering to order shop destinations, throwing `java.lang.AssertionError: must be called on client thread` and aborting the rest of `itemsBlock()`.
+- **What broke:** `QuestRoutePanel.shopRouteButton` called `QuestRoutePlugin.playerLocation()` during Swing rendering to order shop destinations, throwing `java.lang.AssertionError: must be called on client thread` and aborting the rest of `itemsBlock()`.
 - **How it was found:** Observed in-game when the Items tab rendered blank and logged an `AssertionError`.
 - **Fix:** Cached the player's `WorldPoint` on the client thread each `GameTick` and read the cached coordinate from the Swing panel (`228a6f9`).
 
@@ -205,7 +205,7 @@ Merged bug fixes in reverse chronological order (newest first). Each entry recor
 - **Fix:** Returned `null` from `AccountState.read()` when the player or username is blank so the push is skipped, and cleared displayed build rules when a push is rejected (`513fa54`).
 
 ## Quest completion matched RuneLite enum IDs against unrelated SQLite row IDs, and unstated item quantities multiplied across quests
-- **What broke:** `QuestpathPlugin` built the completed-quest set from RuneLite `Quest.getId()` values and compared them against `questpath`'s SQLite row IDs, marking untouched quests complete and completed quests undone. In the Items tab, non-consumed tools without a stated quantity (such as a Ghostspeak amulet wanted by three quests) were summed to `x3` instead of `1`.
+- **What broke:** `QuestRoutePlugin` built the completed-quest set from RuneLite `Quest.getId()` values and compared them against `questpath`'s SQLite row IDs, marking untouched quests complete and completed quests undone. In the Items tab, non-consumed tools without a stated quantity (such as a Ghostspeak amulet wanted by three quests) were summed to `x3` instead of `1`.
 - **How it was found:** Found in-game when searching `"dragon"` in the Quests tab returned only Dragon Slayer II and the shopping list asked for `"Ghostspeak amulet x3"`.
 - **Fix:** Matched quest completion by canonical quest name, counted unstated item quantities once across quests while summing explicit quantities, and repainted the sidebar when the initial sync response arrives (`83268e7`, `4e5bb8c`).
 

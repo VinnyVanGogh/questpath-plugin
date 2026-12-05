@@ -136,7 +136,7 @@ the quest that wanted it.
 | **Skills** | What a level costs: XP from quests now, later, or never on this build, and what's left to train |
 | **Quests** | Next on your route with progress, your whole route in order, "Still needs work", "Start, never finish", and every quest's verdict, searchable |
 | **Items** | Get while you're here, the shop route buttons, skipped items, and everything you need counted against what you hold |
-| **Group** | Party members and their quest counts, quests you can do together next, quests that break a member's build, per-quest item split with hand-overs, party-wide group shopping, and quests done by only some of the group |
+| **Group** | Party members and their quest counts, quests you can do together next, quests that break a member's build, per-quest item split with hand-overs, party-wide Shopping Run, and quests done by only some of the group |
 | **View** | Every setting, grouped and readable, instead of a 225px config column |
 
 <details>
@@ -231,8 +231,8 @@ no uploads.
   - **Who brings what:** pick a group quest. Each member needs their own copy
     of every item, so spares get handed over before anything is bought. Members
     who shared no item counts show as unknown, not as owning nothing. Group
-    storage is not counted here; Group shopping below counts it.
-  - **Group shopping:** what the whole party still has to get across each
+    storage is not counted here; Shopping Run below counts it.
+  - **Shopping Run:** what the whole party still has to get across each
     member's active route (or every unfinished quest their build allows when
     they have none), spending each member's own holding first, then tradeable
     spares between members who can trade, then Group Ironman storage once from

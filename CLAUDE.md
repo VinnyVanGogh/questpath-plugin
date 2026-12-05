@@ -11,7 +11,8 @@ manifest `quest-route`, `displayName` and `@PluginDescriptor(name)` "Quest
 Route", config group `questroute`. It was `questpath` until the first Hub
 submission; that Hub name belongs to another author's plugin. "questpath"
 still names the Go web app it can sync with, and the Java package
-`com.vinnyvangogh.questpath` (not user-visible, never renamed).
+`com.vinnyvangogh.questroute` (renamed from `questpath` in RUNELITE-686). The
+group-shopping companion is Shopping Run (`shop` package, `ShoppingRun*`).
 `ConfigGroupMigration` copies an old `questpath` config group once.
 
 **No reflection, ever.** `NoReflectionTest` scans `src/main` for every Plugin
@@ -72,7 +73,7 @@ is silent — both sides render confidently.
   distinct from a real value. Nothing on the panel is priced from level
   thresholds any more; an upper bound rendered as a fact is the bug this type
   exists to prevent.
-- `QuestpathPanel` — the sidebar. Rebuilt wholesale on each update, which is
+- `QuestRoutePanel` — the sidebar. Rebuilt wholesale on each update, which is
   cheap at this size; revisit if it grows a quest table.
 - `PanelSections` — every section the sidebar will carry. Unbuilt ones render
   "Not built yet" **and what they will show**, never an empty state.

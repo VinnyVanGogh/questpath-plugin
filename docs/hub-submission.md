@@ -122,7 +122,7 @@ What was removed: the Sync tab (`PanelSections.SYNC`, `Tab.SYNC`, `syncBlock`),
 the "Sync with Quest Route" button, the `syncEnabled`, `serverUrl` and
 `pairingToken` config items and the "Quest Route sync" config section,
 `AccountState`, `AccountStateSender`, `SyncStatus`, `SyncSettings`,
-`AccountReport`, `QuestGraphFetcher`, `QuestpathPlugin.maybeSync` / `syncNow` /
+`AccountReport`, `QuestGraphFetcher`, `QuestRoutePlugin.maybeSync` / `syncNow` /
 `syncStatus` and the `VarbitChanged` subscriber that only drove it, and the
 Quick settings "Server mode" row. `PushResponse` is kept as the data shape for
 the diary and item-plan fields; nothing writes to the plugin fields that held

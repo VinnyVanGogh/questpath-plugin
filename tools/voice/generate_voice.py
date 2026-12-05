@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the bundled voice clips from the word list.
 
-Reads src/main/resources/com/vinnyvangogh/questpath/voice/lines.tsv (the same
+Reads src/main/resources/com/vinnyvangogh/questroute/voice/lines.tsv (the same
 list the plugin composes lines from; build_lines.py writes it from quests.json)
 and writes one WAV per clip id beside it: voice/<clip>.wav, mono, silence
 trimmed. 16-bit PCM by default; --ulaw writes 8-bit mu-law instead (half the
@@ -41,7 +41,7 @@ import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VOICE_DIR = ROOT / "src/main/resources/com/vinnyvangogh/questpath/voice"
+VOICE_DIR = ROOT / "src/main/resources/com/vinnyvangogh/questroute/voice"
 LIST = VOICE_DIR / "lines.tsv"
 RATE = 22050
 SILENCE = 0.02  # below this (of full scale) counts as silence when trimming

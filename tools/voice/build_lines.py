@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write the voice word list (lines.tsv) from the quest bundle the plugin ships.
 
-Reads src/main/resources/com/vinnyvangogh/questpath/quests.json and writes
-src/main/resources/com/vinnyvangogh/questpath/voice/lines.tsv: the fixed
+Reads src/main/resources/com/vinnyvangogh/questroute/quests.json and writes
+src/main/resources/com/vinnyvangogh/questroute/voice/lines.tsv: the fixed
 phrases, the numbers, one row per item name a quest can ask for, a plural row
 per item a shop sells, and one row per shop. VoiceLinesCoverageTest fails if
 the bundle names an item or shop this list has no row for, so re-run this
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / "src/main/resources/com/vinnyvangogh/questpath"
+RES = ROOT / "src/main/resources/com/vinnyvangogh/questroute"
 BUNDLE = RES / "quests.json"
 OUT = RES / "voice/lines.tsv"
 

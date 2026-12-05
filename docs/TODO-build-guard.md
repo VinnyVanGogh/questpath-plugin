@@ -6,7 +6,7 @@ worth building.
 
 Everything here derives from the account's own build rules — the ones synced
 from questpath and the ones written in the sidebar, merged by
-`QuestpathPlugin.effectiveBuildRules()`. That is the whole difference between
+`QuestRoutePlugin.effectiveBuildRules()`. That is the whole difference between
 this and the plugins that already exist: they protect a fixed idea of a level-3
 skiller, and this protects whatever the player actually declared. A Prayer
 tome on an account capping Prayer at 31 is a problem; on an account with no
@@ -52,9 +52,9 @@ rule gains any experience at all. On-screen banner, chat line, sound. It never
 prevents anything — by the time it fires the experience is already gained —
 and that is the point: it is the alarm on the door, not the lock.
 
-**Reuses.** `QuestpathPlugin.effectiveBuildRules()` for which skills are
+**Reuses.** `QuestRoutePlugin.effectiveBuildRules()` for which skills are
 NO_XP, a `StatChanged` subscriber for the experience itself, and
-`OverlayTheme` plus the existing `QuestpathOverlay` panel machinery for the
+`OverlayTheme` plus the existing `QuestRouteOverlay` panel machinery for the
 banner. RuneLite's `Notification` config type gives the sound and desktop
 notification without new code.
 

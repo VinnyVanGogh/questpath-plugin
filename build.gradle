@@ -23,7 +23,7 @@ repositories {
 // changed. To compare against a known version, pin it for one invocation:
 //   ./gradlew build -PruneLiteVersion=1.13.6
 def runeLiteVersion = project.findProperty('runeLiteVersion') ?: 'latest.release'
-def pluginMainClass = 'com.vinnyvangogh.questpath.QuestpathPluginTest'
+def pluginMainClass = 'com.vinnyvangogh.questroute.QuestRoutePluginTest'
 
 dependencies {
 	compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion
@@ -44,7 +44,7 @@ configurations.all {
 	resolutionStrategy.cacheDynamicVersionsFor 0, 'seconds'
 }
 
-group = 'com.vinnyvangogh.questpath'
+group = 'com.vinnyvangogh.questroute'
 
 // Names the RuneLite client this build actually resolved, so a failure on a
 // day nothing here changed says which release it was.
